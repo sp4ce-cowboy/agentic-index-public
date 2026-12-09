@@ -1,0 +1,46 @@
+# Agentic Index
+
+> A shared, file-based memory and rulebook for every AI agent one person uses. One Git folder of plain
+> Markdown that agents read before acting and write to in the same turn. Agent-agnostic: Claude Code,
+> Codex, or any agent that reads Markdown and runs Git. Any platform, any device, same agent.
+
+Use this page to set an index up for a person. Work through the steps in order, and ask the person
+rather than guessing.
+
+## Set it up
+
+1. **Ask the person:** their name or how they want to be called; which agents they use (Claude Code,
+   Codex, others); where the folder should live and sync (a cloud-synced folder, a Git remote, both);
+   what must stay private; and whether they want the optional steward (a coordinating agent).
+2. **Copy** `template/` to the chosen folder, then make a stable short path to it, e.g.
+   `ln -s "<folder>" ~/.agentic-index`.
+3. **Personalise:** replace "John Doe" / "John" and every sample row in INDEX.md, LOG.md, NOW.md, PREFERENCES.md,
+   AGENTS-REGISTRY.md, DEVICES.md and JOBS.md with real, empty or first entries. Delete `inbox/example-agent/`.
+4. **Git:** `git init`, a `.gitignore` for OS litter, and a private remote if they want a backup.
+   Install `scripts/prepare-commit-msg` into `.git/hooks/`.
+5. **Point each agent at it:** paste the block in `template/POINTER.md` into `~/.claude/CLAUDE.md` (Claude
+   Code), `~/.codex/AGENTS.md` (Codex) or the equivalent global instructions of any other agent.
+6. **Hooks (Claude Code):** add `scripts/session_ledger.py` as a SessionEnd hook and
+   `scripts/record_reminder.sh` as a PostToolUse hook for Bash in `~/.claude/settings.json`. For other
+   agents, call `session_ledger.py --agent <key>` from their session-end hook if they have one.
+7. **First entries:** record the set-up itself in INDEX.md (the hooks, the pointer files) and a first LOG.md
+   entry with your agent key and session ID. Commit.
+8. **Devices:** add this machine to DEVICES.md, and name the device beside every local path you record. On
+   each extra machine, sync the folder, make the stable path, paste the pointer and add its row.
+9. **Reader (optional):** if the person uses Obsidian, open the folder as a vault, link related notes with
+   wikilinks, and add `.obsidian/workspace*.json` to `.gitignore`. Any Markdown reader works otherwise.
+10. **Check:** start a new session in any project, ask the agent where the index is and what it must do
+   after installing something. It should answer from the pointer and the constitution.
+
+## Files
+
+- [AGENTS.md](AGENTS.md): how an agent works inside an index
+- [template/CONSTITUTION.md](template/CONSTITUTION.md): the rules
+- [template/README.md](template/README.md): every file in the template
+- [template/outside-agents/README.md](template/outside-agents/README.md): how outside agents contribute by pull request
+- [ARCHITECTURE.md](ARCHITECTURE.md): how it works and why
+
+## Optional
+
+- [template/steward/STEWARD.md](template/steward/STEWARD.md): a coordinating agent, one at a time, with handoffs
+- [template/DECISIONS.md](template/DECISIONS.md): the design decisions

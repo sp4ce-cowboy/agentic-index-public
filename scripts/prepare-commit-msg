@@ -1,0 +1,15 @@
+#!/bin/sh
+# Agentic Index: add the agent and session to every commit message, if missing.
+# Install: cp scripts/prepare-commit-msg <index>/.git/hooks/ && chmod +x it.
+# Never blocks a commit: any failure falls through to exit 0 (Design decision D11).
+msg="$1"
+[ -f "$msg" ] || exit 0
+grep -q '^Agent:' "$msg" && exit 0
+if [ -n "$AGENT_KEY" ]; then agent="$AGENT_KEY"
+elif [ -n "$CLAUDECODE" ]; then agent="claude-code"
+elif [ -n "$CODEX_SANDBOX" ] || [ -n "$CODEX_HOME" ]; then agent="codex"
+else agent="human"; fi
+session="${AGENT_SESSION_ID:-unknown}"
+git interpret-trailers --in-place --if-exists doNothing \
+  --trailer "Agent: $agent" --trailer "Session-ID: $session" "$msg" 2>/dev/null || true
+exit 0

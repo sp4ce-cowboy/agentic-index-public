@@ -1,0 +1,2 @@
+agent	session_id	started	ended	project	title	role	end_reason	transcript
+claude-code	00000000-0000-4000-8000-000000000001	2026-03-21 09:40:00+0100	2026-03-21 10:06:12+0100	~/Projects/photo-backup	Nightly sync	domain	prompt_input_exit	~/.claude/projects/-Users-john-Projects-photo-backup/00000000-0000-4000-8000-000000000001.jsonl
